@@ -1,51 +1,76 @@
 # PVA2 - Programování a vývoj aplikací
 ## Cvičení 12: Výjimky
 
-## Pravidla
-- Program nesmí spadnout (nesmí skončit tracebackem).
-- Vždy vypiš srozumitelnou hlášku pro uživatele.
-- Nezachytávej všechno přes holé except: pokud to není výslovně požadováno.
-- Používej cyklus, pokud má uživatel zadat vstup „znovu“.
+### Jak řešit
+- Cvičení má pět úkolů, každý v samostatném souboru. Soubory už v repozitáři jsou, řešení pište do nich.
+- **Název funkce, parametry i jejich datové typy opište přesně ze zadání.** Podle nich se řešení automaticky vyhodnocuje.
+- Každá funkce má typové anotace parametrů i návratové hodnoty.
+- Program nesmí spadnout (skončit tracebackem). Uživateli vždy vypište srozumitelnou hlášku.
+- Chytejte **konkrétní** výjimky (`ValueError`, `ZeroDivisionError`, …), ne `Exception` a nikdy holé `except:`.
+- Pod funkce napište krátký hlavní program, který je vyzkouší.
+- Po každém `git push` (ve VS Code **Commit** a **Sync Changes**) se řešení vyhodnotí a výsledek najdete v pull requestu **Feedback**. Požadavky jsou očíslované podle úkolů: A1, A2, … u úkolu A atd.
 
-### 1 Načtení čísla
-Deklaruj funkci nacti_int, která zobrazí výzvu uživateli pro načtení vstupu od uživatele. Pokud uživatel zadá neplatné číslo, vypíše hlášku a zeptá se znovu. Funkce bude vracet platné celé číslo.
+| Úkol | Soubor |
+|---|---|
+| A – Opakované zadání čísla | `vstup.py` |
+| B – Dělení | `deleni.py` |
+| C – Slovník a seznam | `vyhledani.py` |
+| D – Sleva | `sleva.py` |
+| E – Hádání čísla | `hra.py` |
 
-Hodnoty pro otestování: Uživatel zadá: abc, 12.5, -7, 10 → funkce vrátí -7 a pak 10 podle běhu.
+### A – Opakované zadání čísla (`vstup.py`)
 
-### 2 Dělení
-Napiš program pro dělení dvou celých čísel. Program vypíše výsledek ve tvaru `Výsledek v Celé dělení x a zbytek y`. Například pro 6/4 `Výsledek 1.5 Celé dělení 1 a zbytek 2`
+1. Napište funkci `nactiCeleCislo(vyzva: str) -> int`. Funkce zobrazí výzvu a načte vstup. Když uživatel nezadá celé číslo, vypíše hlášku a zeptá se znovu. Platné celé číslo vrátí.
 
-Ošetři špatný vstup a dělení nulou.
+    ```text
+    Zadej celé číslo: abc
+    Nebylo zadáno celé číslo!
+    Zadej celé číslo: 12.5
+    Nebylo zadáno celé číslo!
+    Zadej celé číslo: 10
+    ```
 
-### 3 Neexistující index
-Ošetřete situaci v souboru `neexistujici_index.py`, aby program nespadnul při přístupu na neexistující index.
+    Funkce vrátí `10`.
 
-### 4 Přetypování
+2. Napište funkci `nactiPocetKusu(vyzva: str) -> int`, která vrátí jen **kladné** celé číslo. Na text i na nulu nebo záporné číslo odpoví hláškou a zeptá se znovu. Pro vstupy `dva`, `-5`, `0`, `3` vrátí `3`.
 
-Ošetřete situaci v souboru `pretypovani.py`, která může nastat při pokusu o přetypování. Vyzkoušetje zadat řetětec, který se nebude skládat pouze z čísel desítkové číselné soustavy.
+### B – Dělení (`deleni.py`)
 
-### 5 Game
-V programu `game.py` zapracujte zpracování výjimek. V zprávě uživateli zobrazte taktéž i hodnotu, jakou se uživatel pokusil zadat.
+Napište funkci `vydel(a: str, b: str) -> str`. Parametry jsou texty, jak je zadá uživatel. Funkce je převede na celá čísla a vrátí text s výsledkem dělení, celočíselným dělením a zbytkem.
 
-Funkčnost ověřte zadání textových vstupů a desetinných hodnot.
+| Volání | Vrátí |
+|---|---|
+| `vydel("6", "4")` | `"Výsledek 1.5, celé dělení 1, zbytek 2"` |
+| `vydel("6", "0")` | `"Nulou dělit nelze"` |
+| `vydel("šest", "4")` | `"Zadej celá čísla"` |
+| `vydel("6.5", "2")` | `"Zadej celá čísla"` |
 
-### 6 Zachycení více druhů výjimek
-V programu `math.py` naprogramujte funkci `calcDivAbyB`, která bude mít dva vstupní atributy `a,b`. Funkce bude provádět výpočet dle vzorce:
+Každou výjimku zachyťte ve vlastním bloku `except`.
 
-`((a + b) // (a - b))`. 
+### C – Slovník a seznam (`vyhledani.py`)
 
-Do funkce zapracujte zpracování výjimek a ošetřete situace:
-* dělení nulou
-* zadání textu do atributu
+Program v souboru spadne hned na druhém výpisu. Nahraďte přímý přístup funkcemi:
 
-### 7 Validace věku
+1. `preloz(slovnik: dict[str, str], slovo: str) -> str` vrátí překlad slova. Neznámé slovo ohlásí textem `Slovo 'rat' neznám` (s hledaným slovem v apostrofech).
+2. `polozka(seznam: list[str], index: int) -> str` vrátí položku seznamu na daném indexu. Neexistující index ohlásí textem `Položka 5 neexistuje` (s hledaným indexem).
 
-- Vytvoř vlastní výjimku `InvalidAgeError`
-- Deklaruj funkci pro ověření věku, která:
-  - pokud je vek menší než 0 nebo větší než 130 → vyhodí InvalidAgeError
-  - jinak vrátí True
+Hlavní program pak vypíše `kocka`, `Slovo 'rat' neznám` a `Položka 5 neexistuje`.
 
+### D – Sleva (`sleva.py`)
 
+1. Napište funkci `zlevni(cena: float, sleva: int) -> float`, která vrátí cenu po slevě v procentech: `zlevni(1000, 15)` vrátí `850.0`.
+    - Je-li sleva mimo rozsah 0–100 %, funkce **vyvolá** `ValueError` se zprávou, co je špatně.
+    - Je-li cena záporná, funkce také vyvolá `ValueError`.
+    - Funkce sama nic nevypisuje, o reakci na chybu rozhodne ten, kdo ji volá.
+2. Napište funkci `popisSlevy(cena: float, sleva: int) -> str`, která zavolá `zlevni()` a vrátí text `Cena po slevě: 850.00 Kč` (cena na dvě desetinná místa). Když `zlevni()` vyvolá `ValueError`, vrátí `Neplatné zadání`.
+
+### E – Hádání čísla (`hra.py`)
+
+Hra v souboru spadne, když hráč zadá text nebo desetinné číslo. Doplňte do ní zpracování výjimek:
+
+- Na neplatný vstup hra nespadne, vypíše hlášku a zeptá se znovu.
+- Hláška obsahuje hodnotu, kterou hráč zadal, např. `'abc' není celé číslo, zkuste to znovu.`
+- Funkčnost ověřte zadáním textu (`abc`), desetinného čísla (`12.5`) a nakonec `-1` pro konec hry.
 
 ## Licence
 
